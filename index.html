@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Muhammad Faheem | Portfolio</title>
+    <meta
+      name="description"
+      content="Muhammad Faheem — Database Developer (Oracle APEX, PL/SQL) and MERN Stack Developer. Portfolio, Resume, Projects, Contact."
+    />
+    <meta name="author" content="Muhammad Faheem" />
+    <meta name="theme-color" content="#2563eb" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Muhammad Faheem | Portfolio" />
+    <meta
+      property="og:description"
+      content="Database Developer (Oracle APEX, PL/SQL) + MERN Stack Developer. Projects and Resume."
+    />
+    <meta property="og:type" content="website" />
+    <!-- Set this to your deployed URL later -->
+    <meta property="og:url" content="https://example.com" />
+    <!-- Optional: replace with your own preview image -->
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=1200&q=80"
+    />
+
+    <!-- Favicon (works even without assets folder) -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='52%25' text-anchor='middle' dominant-baseline='middle' font-size='30' fill='white' font-family='Arial'%3EMF%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- PDF Export libs -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"
+    ></script>
+
+    <script defer src="script.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- HEADER -->
+    <header class="header" id="top">
+      <div class="header__inner container">
+        <div class="brand" aria-label="Brand">
+          <div class="brand__mark" aria-hidden="true">MF</div>
+          <div class="brand__text">
+            <div class="brand__title">Portfolio</div>
+            <div class="brand__subtitle">
+              Muhammad Faheem • Database Developer
+            </div>
+          </div>
+        </div>
+
+        <nav class="header__nav" aria-label="Header navigation">
+          <button
+            class="navlink is-active"
+            type="button"
+            data-open-panel="about"
+          >
+            About
+          </button>
+          <button class="navlink" type="button" data-open-panel="resume">
+            Resume
+          </button>
+          <button class="navlink" type="button" data-open-panel="portfolio">
+            Portfolio
+          </button>
+          <button class="navlink" type="button" data-open-panel="skills">
+            Skills
+          </button>
+          <button class="navlink" type="button" data-open-panel="contact">
+            Contact
+          </button>
+        </nav>
+
+        <div class="header__actions">
+          <button
+            class="iconbtn"
+            type="button"
+            id="themeToggle"
+            aria-label="Toggle theme"
+          >
+            <span aria-hidden="true">🌗</span>
+          </button>
+
+          <button
+            class="btn btn--primary"
+            type="button"
+            id="downloadResumePdf"
+            title="Download resume as PDF"
+          >
+            Download Resume (PDF)
+          </button>
+
+          <button
+            class="iconbtn header__menu"
+            type="button"
+            id="openSidebar"
+            aria-label="Open sidebar"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- LAYOUT -->
+    <div class="layout container">
+      <!-- SIDEBAR BACKDROP (mobile) -->
+      <div class="backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar" aria-label="Sidebar">
+        <div class="sidebar__top">
+          <button
+            class="sidebar__close iconbtn"
+            type="button"
+            id="closeSidebar"
+            aria-label="Close sidebar"
+          >
+            ✕
+          </button>
+
+          <div class="profile">
+            <div class="profile__avatar">
+              <img
+                id="profileImage"
+                src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=480&q=80"
+                alt="Profile photo"
+                loading="lazy"
+              />
+            </div>
+
+            <input
+              class="hidden"
+              type="file"
+              id="photoInput"
+              accept="image/*"
+            />
+            <button
+              class="btn btn--soft btn--sm"
+              type="button"
+              id="changePhotoBtn"
+            >
+              Change Photo
+            </button>
+
+            <h1 class="profile__name">Muhammad Faheem</h1>
+            <p class="profile__role">Database Developer</p>
+
+            <div class="chips" aria-label="Highlights">
+              <span class="chip">Oracle APEX</span>
+              <span class="chip">PL/SQL</span>
+              <span class="chip">MERN</span>
+            </div>
+
+            <div class="profile__meta">
+              <div class="kv">
+                <span class="kv__k">Email</span>
+                <span class="kv__v"
+                  ><a href="mailto:faheem.isd1987@gmail.com"
+                    >faheem.isd1987@gmail.com</a
+                  ></span
+                >
+              </div>
+              <div class="kv">
+                <span class="kv__k">Mobile</span>
+                <span class="kv__v"
+                  ><a href="tel:+923136760737">+92-313-6760737</a></span
+                >
+              </div>
+              <div class="kv">
+                <span class="kv__k">LinkedIn</span>
+                <span class="kv__v">
+                  <a
+                    href="https://www.linkedin.com/in/faheem69pk/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    faheem69pk
+                  </a>
+                </span>
+              </div>
+            </div>
+
+            <div class="profile__cta">
+              <button
+                class="btn btn--soft"
+                type="button"
+                data-copy="faheem.isd1987@gmail.com"
+              >
+                Copy Email
+              </button>
+              <button
+                class="btn btn--ghost"
+                type="button"
+                data-copy="+92-313-6760737"
+              >
+                Copy Phone
+              </button>
+            </div>
+
+            <div class="profile__cta">
+              <button
+                class="btn btn--ghost btn--sm"
+                type="button"
+                id="downloadVCard"
+              >
+                Download vCard
+              </button>
+              <button
+                class="btn btn--ghost btn--sm"
+                type="button"
+                id="printResume"
+              >
+                Print Resume
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sideMenu" aria-label="Sidebar menu">
+          <button
+            class="sideMenu__item is-active"
+            type="button"
+            data-open-panel="about"
+          >
+            <span class="sideMenu__icon" aria-hidden="true">👤</span>
+            About
+          </button>
+          <button class="sideMenu__item" type="button" data-open-panel="resume">
+            <span class="sideMenu__icon" aria-hidden="true">📄</span>
+            Resume
+          </button>
+          <button
+            class="sideMenu__item"
+            type="button"
+            data-open-panel="portfolio"
+          >
+            <span class="sideMenu__icon" aria-hidden="true">🧩</span>
+            Portfolio
+          </button>
+          <button class="sideMenu__item" type="button" data-open-panel="skills">
+            <span class="sideMenu__icon" aria-hidden="true">🛠️</span>
+            Skills
+          </button>
+          <button
+            class="sideMenu__item"
+            type="button"
+            data-open-panel="contact"
+          >
+            <span class="sideMenu__icon" aria-hidden="true">✉️</span>
+            Contact
+          </button>
+        </nav>
+
+        <div class="sidebar__footer">
+          <small class="muted">© <span id="year"></span> Muhammad Faheem</small>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main" id="main">
+        <!-- HERO -->
+        <section class="hero card" aria-label="Intro">
+          <div class="hero__left">
+            <div class="pill">
+              Database Developer • Oracle APEX • PL/SQL • MERN
+            </div>
+            <h2 class="hero__title">
+              Reliable Database Solutions & Modern Web Applications
+            </h2>
+            <p class="hero__desc" id="dynamicBio"></p>
+
+            <div class="hero__actions">
+              <button
+                class="btn btn--primary"
+                type="button"
+                data-open-panel="portfolio"
+              >
+                View Projects
+              </button>
+              <button
+                class="btn btn--soft"
+                type="button"
+                data-open-panel="resume"
+              >
+                View Resume
+              </button>
+              <button
+                class="btn btn--ghost"
+                type="button"
+                data-open-panel="contact"
+              >
+                Contact
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__right">
+            <div class="statGrid">
+              <div class="stat">
+                <div class="stat__top">Primary</div>
+                <div class="stat__big">Oracle</div>
+                <div class="stat__sub">APEX + PL/SQL</div>
+              </div>
+              <div class="stat">
+                <div class="stat__top">Secondary</div>
+                <div class="stat__big">MERN</div>
+                <div class="stat__sub">Full-stack</div>
+              </div>
+              <div class="stat">
+                <div class="stat__top">Education</div>
+                <div class="stat__big">MCS</div>
+                <div class="stat__sub">VCOMSATS (2018)</div>
+              </div>
+            </div>
+
+            <div class="quickActions">
+              <button
+                class="btn btn--soft btn--sm"
+                type="button"
+                id="copyAllContact"
+              >
+                Copy All Contact
+              </button>
+              <a
+                class="btn btn--ghost btn--sm"
+                href="https://www.linkedin.com/in/faheem69pk/"
+                target="_blank"
+                rel="noreferrer"
+                >Open LinkedIn</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section
+          class="panel card is-active"
+          id="panel-about"
+          data-panel="about"
+          aria-label="About panel"
+        >
+          <header class="panel__header">
+            <h3>About</h3>
+            <p class="muted">
+              A professional overview — concise, clear, recruitment-ready.
+            </p>
+          </header>
+
+          <div class="panel__body">
+            <div class="twoCol">
+              <div class="cardInner">
+                <h4 class="h4">Professional Summary</h4>
+                <p class="lead" id="aboutText"></p>
+
+                <div class="divider"></div>
+
+                <h4 class="h4">Core Focus</h4>
+                <ul class="list">
+                  <li>Oracle APEX apps for workflows, reporting, automation</li>
+                  <li>PL/SQL packages, procedures, triggers, and tuning</li>
+                  <li>MERN stack apps with secure APIs and responsive UI</li>
+                  <li>Clean architecture and maintainable code</li>
+                </ul>
+              </div>
+
+              <div class="cardInner">
+                <h4 class="h4">Key Strengths</h4>
+                <div class="featureGrid">
+                  <div class="feature">
+                    <div class="feature__icon" aria-hidden="true">⚡</div>
+                    <div>
+                      <div class="feature__title">Performance</div>
+                      <div class="muted">
+                        Query tuning, indexing, efficient workflows.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="feature">
+                    <div class="feature__icon" aria-hidden="true">🔒</div>
+                    <div>
+                      <div class="feature__title">Security</div>
+                      <div class="muted">
+                        Validation, RBAC, and data integrity practices.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="feature">
+                    <div class="feature__icon" aria-hidden="true">🧱</div>
+                    <div>
+                      <div class="feature__title">Maintainability</div>
+                      <div class="muted">
+                        Clear structure, reusable components, documentation.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="feature">
+                    <div class="feature__icon" aria-hidden="true">🤝</div>
+                    <div>
+                      <div class="feature__title">Collaboration</div>
+                      <div class="muted">
+                        Communication, predictable delivery, best practices.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h4 class="h4">Quick Profile</h4>
+                <div class="infoCard">
+                  <div class="infoRow">
+                    <span class="muted">Role</span
+                    ><span>Database Developer</span>
+                  </div>
+                  <div class="infoRow">
+                    <span class="muted">Specialty</span
+                    ><span>Oracle APEX & PL/SQL</span>
+                  </div>
+                  <div class="infoRow">
+                    <span class="muted">Additional</span><span>MERN Stack</span>
+                  </div>
+                  <div class="infoRow">
+                    <span class="muted">Location</span
+                    ><span>Chashma, District Mianwali</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RESUME -->
+        <section
+          class="panel card"
+          id="panel-resume"
+          data-panel="resume"
+          aria-label="Resume panel"
+        >
+          <header class="panel__header">
+            <h3>Resume</h3>
+            <p class="muted">
+              Collapsible timeline + PDF export + print-friendly.
+            </p>
+          </header>
+
+          <div class="panel__body">
+            <div class="resumeTop no-print">
+              <div>
+                <h2 class="resumeName">Muhammad Faheem</h2>
+                <div class="resumeRole">
+                  Database Developer (Oracle APEX • PL/SQL) • MERN Stack
+                </div>
+                <div class="resumeLinks">
+                  <a href="mailto:faheem.isd1987@gmail.com"
+                    >faheem.isd1987@gmail.com</a
+                  >
+                  <span class="dot">•</span>
+                  <a href="tel:+923136760737">+92-313-6760737</a>
+                  <span class="dot">•</span>
+                  <a
+                    href="https://www.linkedin.com/in/faheem69pk/"
+                    target="_blank"
+                    rel="noreferrer"
+                    >LinkedIn</a
+                  >
+                </div>
+              </div>
+              <div class="resumeActions">
+                <button
+                  class="btn btn--primary"
+                  type="button"
+                  id="downloadResumePdf2"
+                >
+                  Download PDF
+                </button>
+                <button class="btn btn--soft" type="button" id="printResume2">
+                  Print
+                </button>
+              </div>
+            </div>
+
+            <!-- This is the PDF export target -->
+            <div
+              class="resumeSheet"
+              id="resumeExportArea"
+              aria-label="Resume export area"
+            >
+              <div class="resumeHeader">
+                <div>
+                  <div class="resumeHeader__name">Muhammad Faheem</div>
+                  <div class="resumeHeader__role">
+                    Database Developer • Oracle APEX • PL/SQL • MERN
+                  </div>
+                  <div class="resumeHeader__line">
+                    <span>faheem.isd1987@gmail.com</span>
+                    <span class="dot">•</span>
+                    <span>+92-313-6760737</span>
+                    <span class="dot">•</span>
+                    <span>linkedin.com/in/faheem69pk</span>
+                  </div>
+                </div>
+                <div class="resumeHeader__badge">RESUME</div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="resumeGrid">
+                <div>
+                  <h4 class="h4">Summary</h4>
+                  <p class="muted" id="resumeSummary"></p>
+
+                  <div class="divider"></div>
+
+                  <!-- Collapsible: Skills -->
+                  <details class="accordion" open>
+                    <summary class="accordion__summary">
+                      <span>Key Skills</span>
+                      <span class="accordion__hint muted"
+                        >click to collapse</span
+                      >
+                    </summary>
+                    <div class="accordion__content">
+                      <div class="tagWrap">
+                        <span class="tag">Oracle APEX</span>
+                        <span class="tag">PL/SQL</span>
+                        <span class="tag">SQL</span>
+                        <span class="tag">Database Design</span>
+                        <span class="tag">Performance Tuning</span>
+                        <span class="tag">MongoDB</span>
+                        <span class="tag">Express.js</span>
+                        <span class="tag">React.js</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">REST APIs</span>
+                        <span class="tag">RBAC</span>
+                        <span class="tag">Documentation</span>
+                      </div>
+                    </div>
+                  </details>
+
+                  <div class="divider"></div>
+
+                  <!-- Collapsible: Education -->
+                  <details class="accordion" open>
+                    <summary class="accordion__summary">
+                      <span>Education</span>
+                      <span class="accordion__hint muted"
+                        >click to collapse</span
+                      >
+                    </summary>
+                    <div class="accordion__content">
+                      <div class="timeline">
+                        <div class="timeline__item">
+                          <div class="timeline__dot" aria-hidden="true"></div>
+                          <div>
+                            <div class="timeline__title">
+                              MCS — VCOMSATS, Islamabad
+                            </div>
+                            <div class="muted">2018</div>
+                          </div>
+                        </div>
+
+                        <div class="timeline__item">
+                          <div class="timeline__dot" aria-hidden="true"></div>
+                          <div>
+                            <div class="timeline__title">
+                              B.Sc Computer Science — BZU Multan
+                            </div>
+                            <div class="muted">Degree completed</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <div class="divider"></div>
+
+                  <!-- Collapsible: Certifications -->
+                  <details class="accordion">
+                    <summary class="accordion__summary">
+                      <span>Certifications</span>
+                      <span class="accordion__hint muted">click to expand</span>
+                    </summary>
+                    <div class="accordion__content">
+                      <ul class="list">
+                        <li>Add Oracle / APEX / SQL certificates here</li>
+                        <li>Add MERN / Web certificates here</li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+
+                <div>
+                  <!-- Collapsible: Experience -->
+                  <details class="accordion" open>
+                    <summary class="accordion__summary">
+                      <span>Experience</span>
+                      <span class="accordion__hint muted"
+                        >click to collapse</span
+                      >
+                    </summary>
+                    <div class="accordion__content">
+                      <div class="experience">
+                        <div class="exp">
+                          <div class="exp__top">
+                            <div class="exp__role">Database Developer</div>
+                            <div class="exp__date muted">Current</div>
+                          </div>
+                          <div class="exp__org muted">Oracle APEX • PL/SQL</div>
+                          <ul class="list">
+                            <li>
+                              Designed and maintained Oracle APEX modules and
+                              business workflows
+                            </li>
+                            <li>
+                              Developed PL/SQL packages, procedures, triggers,
+                              and reporting queries
+                            </li>
+                            <li>
+                              Improved performance through query tuning and
+                              indexing strategies
+                            </li>
+                            <li>
+                              Implemented role-based access and secure
+                              validations
+                            </li>
+                          </ul>
+                        </div>
+
+                        <div class="exp">
+                          <div class="exp__top">
+                            <div class="exp__role">
+                              Full-Stack Developer (MERN)
+                            </div>
+                            <div class="exp__date muted">Projects</div>
+                          </div>
+                          <div class="exp__org muted">
+                            MongoDB • Express • React • Node
+                          </div>
+                          <ul class="list">
+                            <li>
+                              Built responsive dashboards and reusable UI
+                              components
+                            </li>
+                            <li>
+                              Created secure REST APIs and integrated MongoDB
+                              models
+                            </li>
+                            <li>
+                              Structured maintainable architecture for
+                              scalability
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <div class="divider"></div>
+
+                  <!-- Collapsible: Projects -->
+                  <details class="accordion" open>
+                    <summary class="accordion__summary">
+                      <span>Featured Projects</span>
+                      <span class="accordion__hint muted"
+                        >click to collapse</span
+                      >
+                    </summary>
+                    <div class="accordion__content">
+                      <div class="projectLine">
+                        <strong>School Management System</strong>
+                        <span class="muted"> — MERN Stack</span>
+                      </div>
+                      <p class="muted">
+                        Authentication, attendance, fees, reporting, admin
+                        tools, role-based access, and dashboards.
+                      </p>
+
+                      <div class="projectLine">
+                        <strong>Oracle APEX Workflow Suite (Template)</strong>
+                        <span class="muted"> — APEX + PL/SQL</span>
+                      </div>
+                      <p class="muted">
+                        Approvals, reports, automation packages, and operational
+                        dashboards (replace with real project modules).
+                      </p>
+                    </div>
+                  </details>
+
+                  <div class="divider"></div>
+
+                  <h4 class="h4">Location</h4>
+                  <p class="muted">
+                    House No. Cat-IV-80, Chashma, District Mianwali
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section
+          class="panel card"
+          id="panel-portfolio"
+          data-panel="portfolio"
+          aria-label="Portfolio panel"
+        >
+          <header class="panel__header">
+            <h3>Portfolio</h3>
+            <p class="muted">
+              Filter, search, sort, featured toggle, and modal carousel.
+            </p>
+          </header>
+
+          <div class="panel__body">
+            <div class="portfolioTools">
+              <div class="filters" role="group" aria-label="Project filters">
+                <button
+                  class="filter is-active"
+                  type="button"
+                  data-filter="all"
+                >
+                  All
+                </button>
+                <button class="filter" type="button" data-filter="database">
+                  Database
+                </button>
+                <button class="filter" type="button" data-filter="apex">
+                  Oracle APEX
+                </button>
+                <button class="filter" type="button" data-filter="mern">
+                  MERN
+                </button>
+              </div>
+
+              <div class="toolsRight">
+                <label class="toggle">
+                  <input type="checkbox" id="featuredOnly" />
+                  <span>Featured only</span>
+                </label>
+
+                <select
+                  class="input select"
+                  id="sortProjects"
+                  aria-label="Sort projects"
+                >
+                  <option value="newest">Sort: Newest</option>
+                  <option value="oldest">Sort: Oldest</option>
+                  <option value="az">Sort: A → Z</option>
+                </select>
+
+                <input
+                  id="projectSearch"
+                  class="input"
+                  type="search"
+                  placeholder="Search projects..."
+                />
+              </div>
+            </div>
+
+            <div class="projectGrid" id="projectGrid"></div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section
+          class="panel card"
+          id="panel-skills"
+          data-panel="skills"
+          aria-label="Skills panel"
+        >
+          <header class="panel__header">
+            <h3>Skills</h3>
+            <p class="muted">Proficiency indicators + categorized skills.</p>
+          </header>
+
+          <div class="panel__body">
+            <div class="twoCol">
+              <div class="cardInner">
+                <h4 class="h4">Database Development</h4>
+                <p class="muted">
+                  Oracle APEX, PL/SQL programming, performance and reliability.
+                </p>
+
+                <div class="bars">
+                  <div class="bar">
+                    <div class="bar__top">
+                      <span>Oracle APEX</span
+                      ><span class="muted">Advanced</span>
+                    </div>
+                    <div class="bar__track">
+                      <span class="bar__fill" data-fill="90"></span>
+                    </div>
+                  </div>
+                  <div class="bar">
+                    <div class="bar__top">
+                      <span>PL/SQL</span><span class="muted">Advanced</span>
+                    </div>
+                    <div class="bar__track">
+                      <span class="bar__fill" data-fill="88"></span>
+                    </div>
+                  </div>
+                  <div class="bar">
+                    <div class="bar__top">
+                      <span>SQL Optimization</span
+                      ><span class="muted">Strong</span>
+                    </div>
+                    <div class="bar__track">
+                      <span class="bar__fill" data-fill="82"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h4 class="h4">Database Toolbox</h4>
+                <div class="tagWrap">
+                  <span class="tag">ERD / Schema Design</span>
+                  <span class="tag">Indexing</span>
+                  <span class="tag">Constraints</span>
+                  <span class="tag">Procedures</span>
+                  <span class="tag">Triggers</span>
+                  <span class="tag">Reporting</span>
+                </div>
+              </div>
+
+              <div class="cardInner">
+                <h4 class="h4">Full-Stack Development</h4>
+                <p class="muted">
+                  MERN stack delivery with secure APIs and modern UI patterns.
+                </p>
+
+                <div class="bars">
+                  <div class="bar">
+                    <div class="bar__top">
+                      <span>React.js</span><span class="muted">Strong</span>
+                    </div>
+                    <div class="bar__track">
+                      <span class="bar__fill" data-fill="80"></span>
+                    </div>
+                  </div>
+                  <div class="bar">
+                    <div class="bar__top">
+                      <span>Node.js</span><span class="muted">Strong</span>
+                    </div>
+                    <div class="bar__track">
+                      <span class="bar__fill" data-fill="76"></span>
+                    </div>
+                  </div>
+                  <div class="bar">
+                    <div class="bar__top">
+                      <span>MongoDB</span><span class="muted">Strong</span>
+                    </div>
+                    <div class="bar__track">
+                      <span class="bar__fill" data-fill="74"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h4 class="h4">Full-Stack Toolbox</h4>
+                <div class="tagWrap">
+                  <span class="tag">REST APIs</span>
+                  <span class="tag">JWT Auth</span>
+                  <span class="tag">UI/UX</span>
+                  <span class="tag">Git</span>
+                  <span class="tag">Documentation</span>
+                  <span class="tag">Testing mindset</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section
+          class="panel card"
+          id="panel-contact"
+          data-panel="contact"
+          aria-label="Contact panel"
+        >
+          <header class="panel__header">
+            <h3>Contact</h3>
+            <p class="muted">Formspree-ready form + mailto fallback.</p>
+          </header>
+
+          <div class="panel__body">
+            <div class="twoCol">
+              <div class="cardInner">
+                <h4 class="h4">Contact Details</h4>
+
+                <div class="contactCard">
+                  <div class="contactRow">
+                    <span class="contactIcon" aria-hidden="true">✉️</span>
+                    <div>
+                      <div class="muted">Email</div>
+                      <a href="mailto:faheem.isd1987@gmail.com"
+                        >faheem.isd1987@gmail.com</a
+                      >
+                    </div>
+                  </div>
+
+                  <div class="contactRow">
+                    <span class="contactIcon" aria-hidden="true">📞</span>
+                    <div>
+                      <div class="muted">Mobile</div>
+                      <a href="tel:+923136760737">+92-313-6760737</a>
+                    </div>
+                  </div>
+
+                  <div class="contactRow">
+                    <span class="contactIcon" aria-hidden="true">📍</span>
+                    <div>
+                      <div class="muted">Address</div>
+                      <div>House No. Cat-IV-80, Chashma, District Mianwali</div>
+                    </div>
+                  </div>
+
+                  <div class="contactRow">
+                    <span class="contactIcon" aria-hidden="true">🔗</span>
+                    <div>
+                      <div class="muted">LinkedIn</div>
+                      <a
+                        href="https://www.linkedin.com/in/faheem69pk/"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        linkedin.com/in/faheem69pk
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cardInner">
+                <h4 class="h4">Send a Message</h4>
+
+                <!-- Formspree-ready:
+                   Replace action URL with your Formspree endpoint:
+                   action="https://formspree.io/f/XXXXYYYY"
+              -->
+                <form
+                  id="contactForm"
+                  class="form"
+                  method="POST"
+                  action=""
+                  novalidate
+                >
+                  <div class="field">
+                    <label for="name">Name</label>
+                    <input
+                      id="name"
+                      name="name"
+                      class="input"
+                      type="text"
+                      required
+                      placeholder="Your name"
+                    />
+                    <small class="error" data-error-for="name"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="email">Email</label>
+                    <input
+                      id="email"
+                      name="email"
+                      class="input"
+                      type="email"
+                      required
+                      placeholder="you@example.com"
+                    />
+                    <small class="error" data-error-for="email"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="message">Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      class="input input--area"
+                      required
+                      placeholder="Write your message..."
+                    ></textarea>
+                    <small class="error" data-error-for="message"></small>
+                  </div>
+
+                  <!-- Honeypot (spam reduction) -->
+                  <input
+                    class="hidden"
+                    type="text"
+                    name="_gotcha"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+
+                  <button class="btn btn--primary" type="submit" id="sendBtn">
+                    Send
+                  </button>
+                  <button class="btn btn--soft" type="button" id="mailToBtn">
+                    Open Email App
+                  </button>
+
+                  <p class="muted small">
+                    If you set a Formspree endpoint, the form sends online.
+                    Otherwise, use “Open Email App”.
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+          <div class="footer__inner">
+            <div class="muted">© <span id="year2"></span> Muhammad Faheem</div>
+            <div class="footer__links">
+              <button class="linkbtn" type="button" data-open-panel="about">
+                About
+              </button>
+              <button class="linkbtn" type="button" data-open-panel="resume">
+                Resume
+              </button>
+              <button class="linkbtn" type="button" data-open-panel="portfolio">
+                Portfolio
+              </button>
+              <button class="linkbtn" type="button" data-open-panel="contact">
+                Contact
+              </button>
+              <a class="linkbtn" href="#top">Back to top</a>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- PROJECT MODAL -->
+    <div
+      class="modal"
+      id="projectModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Project details"
+    >
+      <div class="modal__overlay" data-close="modal"></div>
+
+      <div class="modal__content" role="document" tabindex="-1">
+        <div class="modal__top">
+          <h4 class="modal__title" id="modalTitle">Project</h4>
+          <button
+            class="iconbtn"
+            type="button"
+            aria-label="Close modal"
+            data-close="modal"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Carousel -->
+        <div class="carousel" aria-label="Project screenshots carousel">
+          <button
+            class="carousel__btn"
+            type="button"
+            id="prevShot"
+            aria-label="Previous screenshot"
+          >
+            ‹
+          </button>
+
+          <div class="carousel__frame">
+            <img
+              id="carouselImage"
+              src=""
+              alt="Project screenshot"
+              loading="lazy"
+            />
+            <div
+              class="carousel__dots"
+              id="carouselDots"
+              aria-label="Carousel dots"
+            ></div>
+          </div>
+
+          <button
+            class="carousel__btn"
+            type="button"
+            id="nextShot"
+            aria-label="Next screenshot"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="modal__body" id="modalBody"></div>
+
+        <div class="modal__actions">
+          <a
+            class="btn btn--soft"
+            id="modalDemo"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            >Live Demo</a
+          >
+          <a
+            class="btn btn--ghost"
+            id="modalRepo"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            >Repository</a
+          >
+          <button class="btn btn--primary" type="button" data-close="modal">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
